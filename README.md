@@ -25,6 +25,10 @@ python3 -m lastcopy.satchel pack satchel-one *.txt
 python3 -m lastcopy.satchel check satchel-one satchel-two
 ```
 
+## When this program is gone
+
+[The booklet](booklet/booklet.pdf) explains how to read the fragments with nothing but paper and patience, and how to write this program again. To rebuild it after a change: `python3 booklet/build.py`.
+
 ## Durability
 
 We do not give a figure. We keep [a list of things that would kill us](docs/what-would-kill-us.md).

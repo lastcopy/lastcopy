@@ -4,6 +4,10 @@ Story time is in seasons. A season is half a year.
 
 <!-- newest first -->
 
+## Booklet, first edition (season 6)
+
+- How to read the library, and how to build it again. 33 pages. Print it.
+
 ## 0.8 (season 5)
 
 - Evna.
