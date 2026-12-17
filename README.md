@@ -7,6 +7,15 @@ Last Copy turns a file into a hundred fragments, any thirty of which give it bac
 It needs Python 3.9 or newer and nothing else.
 
 <!-- use -->
+## Try it
+
+```
+python3 -m lastcopy split book.txt fragments
+python3 -m lastcopy join fragments copy.txt
+```
+
+Delete any seventy files from `fragments` before the second line.
+
 ## Durability
 
 If one custodian in five vanished on the same day, the chance of losing a given work would be less than one in 10^27.

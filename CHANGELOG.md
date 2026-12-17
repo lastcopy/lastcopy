@@ -4,6 +4,11 @@ Story time is in seasons. A season is half a year.
 
 <!-- newest first -->
 
+## 0.5 (season 2)
+
+- Two commands, `split` and `join`.
+- Neither will write over anything.
+
 ## 0.4 (season 2)
 
 - One forged fragment no longer hides a book that is there.
