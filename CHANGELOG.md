@@ -4,6 +4,10 @@ Story time is in seasons. A season is half a year.
 
 <!-- newest first -->
 
+## 0.3 (season 1)
+
+- Fragments carry the name of their work, and a check on themselves.
+
 ## 0.2 (season 1)
 
 - Any thirty of a hundred.
