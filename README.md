@@ -6,7 +6,6 @@ Last Copy turns a file into a hundred fragments, any thirty of which give it bac
 
 It needs Python 3.9 or newer and nothing else.
 
-<!-- use -->
 ## Try it
 
 ```
