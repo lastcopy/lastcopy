@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Last Copy: How to Read the Library</title>
+<style>
+@page{size:A5;margin:17mm 16mm 19mm 18mm;@bottom-center{content:counter(page);font:9pt "Iowan Old Style",Palatino,Georgia,serif}}
+@page:first{@bottom-center{content:""}}
+*{box-sizing:border-box}
+body{font:10.4pt/1.46 "Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;color:#000;margin:0;hyphens:auto}
+h1,h2,h3{font-weight:600;line-height:1.2;hyphens:none;break-after:avoid}
+h2{font-size:20pt;margin:0 0 6mm;break-before:page}
+h2 small{display:block;font-size:10.4pt;font-weight:400;font-style:italic;margin-bottom:1.5mm}
+h3{font-size:11.5pt;margin:5mm 0 1.5mm}
+p{margin:0 0 2.6mm;orphans:2;widows:2}
+ul,ol{margin:0 0 3mm;padding-left:6mm}li{margin-bottom:1.1mm}
+code,pre,.m{font-family:Menlo,Consolas,monospace;font-size:8.1pt;hyphens:none}
+pre{margin:2mm 0 3.5mm;padding:2.5mm 3mm;border:.4pt solid #000;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;break-inside:avoid}
+table{border-collapse:collapse;margin:2mm 0 4mm;width:100%;font-size:9.3pt;break-inside:avoid}
+th,td{text-align:left;vertical-align:top;padding:1mm 2mm 1mm 0;border-bottom:.3pt solid #888}
+th{border-bottom:.8pt solid #000;font-weight:600}
+table.n{table-layout:fixed}table.n td,table.n th{font:6.7pt/1.4 Menlo,Consolas,monospace;text-align:center;padding:.62mm 0}
+table.n th{font-weight:700}table.n tr>th:first-child{text-align:left}
+.k td{font:7.6pt/1.5 Menlo,Consolas,monospace}
+.note{margin:3mm 0 4mm 9mm;font-style:italic;font-size:9.6pt;break-inside:avoid}
+.note b{font-style:normal;font-weight:600;white-space:nowrap}
+.rule{border:.8pt solid #000;padding:3mm 4mm 1mm;margin:3mm 0 4mm;break-inside:avoid}
+.cover{height:172mm;display:flex;flex-direction:column;justify-content:space-between}
+.cover h1{font-size:31pt;margin:0 0 2mm}.cover p{margin:0 0 1mm}
+.grid{display:grid;grid-template-columns:repeat(10,6.2mm);gap:1.5mm}
+.grid i{height:6.2mm;border:.5pt solid #000}.grid i.on{background:#000;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.toc td:last-child{text-align:right;padding-right:0}.toc td{border:0;padding:.8mm 0}
+.blank{border-bottom:.5pt solid #000;height:8mm}
+</style></head><body>
+
+<section class="cover">
+<div><h1>Last Copy</h1><p style="font-size:14pt">How to read the library,<br>and how to build it again</p></div>
+<div><div class="grid">{{GRID}}</div><p style="margin-top:4mm;font-size:9.4pt"><em>One hundred fragments. Any thirty are the book.</em></p></div>
+<div><p>First edition</p><p>Copy this booklet. Give it away. Leave one behind.</p></div>
+</section>
+
+<h2 style="break-before:page">If you have just found this</h2>
+<p>Somebody once thought this was worth remembering. That is the only rule for what is in the library, and it may be the only thing you and we have in common.</p>
+<p>This booklet explains how to turn the library's stored fragments back into books. It assumes you can read this language, that you can do careful arithmetic, and that you have some way to read the bytes on an old disk. It does not assume that any of our programs still run, that any of our machines still answer, or that any of us are alive.</p>
+<p>You will not need to trust us. Every step ends in a check that comes out right or does not.</p>
+<h3>What to do first</h3>
+<ol>
+<li><strong>Do not write to anything you have found.</strong> Copy it, and work from the copy.</li>
+<li>Look for files or disk areas that begin with the eight characters <code>LASTCOPY</code>, in capitals, with no space. Those are fragments. Part 6 tells you where each one ends.</li>
+<li>If you find ordinary readable files instead, you may be holding a Satchel, which is a set of whole books. You need no arithmetic. Go to Part 10, and be glad.</li>
+<li>If you have fewer than thirty fragments of any one work, you are not stuck. You are early. Go to Part 8.</li>
+</ol>
+<div class="note">I wanted the first line to be a warning about disks. Miriam wanted it to be about remembering. She was right about most things, so here we are. <b>E.V.</b></div>
+
+<h3>What is in this booklet</h3>
+<table class="toc">{{TOC}}</table>
+
+<h2><small>Part 1</small>The idea</h2>
+<p>If you tear a book into a hundred pieces and lose one, you have lost part of the book. So we do not tear books.</p>
+<p>Think of a straight line on squared paper. Two points fix it. If I mark five points on the line and hand them to five people, any two of those people can redraw the whole line, and it does not matter which two. The other three points can burn.</p>
+<p>Now use a curve that takes thirty points to fix instead of two. Let the book decide the curve. Mark a hundred other points along it, and give them to a hundred strangers. Any thirty of them can redraw the curve, and read the book off it.</p>
+<p>That is the whole invention, and it is not ours. Irving Reed and Gustave Solomon published it in 1960. It has been used to bring back pictures from spacecraft and music from scratched discs.</p>
+<h3>Four kinds of thing</h3>
+<table><tr><th>Name</th><th>What it is</th><th>How it is kept</th></tr>
+<tr><td>Booklet</td><td>This</td><td>On paper, by anyone</td></tr>
+<tr><td>Index</td><td>A list of what exists, and of what is missing</td><td>Whole, by everyone</td></tr>
+<tr><td>Satchel</td><td>The plain text of many books</td><td>Whole, on disks in cupboards</td></tr>
+<tr><td>Fragments</td><td>Page images, handwriting, sound</td><td>One hundred per work, with strangers</td></tr></table>
+<div class="note">If you only have strength to save one of the four, save the Satchels. The fragments are cleverer. The Satchels are heavier, duller, and will still be there. <b>M.L.</b></div>
+
+<h2><small>Part 2</small>Bytes</h2>
+<p>A <strong>bit</strong> is a 0 or a 1. A <strong>byte</strong> is eight bits, and so a number from 0 to 255. Everything in the library is a row of bytes.</p>
+<p>We write a byte as two digits in base sixteen, using 0 to 9 and then <code>a b c d e f</code> for ten to fifteen. The first digit counts sixteens. So <code>43</code> means 4 × 16 + 3 = 67, and <code>ff</code> means 255. Where a number is meant to be read in base sixteen and it might be unclear, we put <code>0x</code> before it.</p>
+<p>Throughout this booklet the <em>contents</em> of bytes are written in base sixteen. Places, positions, logs, lengths and counts are in ordinary base ten.</p>
+<p>When several bytes make one larger number, the largest part comes first. The bytes <code>01 02</code> mean 1 × 256 + 2 = 258.</p>
+<h3>Exclusive-or</h3>
+<p>We need one operation on bits that school may not have taught you. It is written ⊕ and called <em>exclusive-or</em>. The result is 1 when the two bits differ, and 0 when they agree. On bytes, do it to each pair of bits separately.</p>
+<pre>  43   0100 0011
+⊕ 54   0101 0100
+= 17   0001 0111</pre>
+<p>Doing it twice undoes it: 17 ⊕ 54 = 43. Remember that. Most of this booklet leans on it.</p>
+<h3>Letters</h3>
+<p>Text is stored in the encoding called UTF-8. For plain Latin letters, digits and common marks, each character is one byte, given here. The row is the first digit and the column is the second. <code>20</code> is a space, and <code>0a</code>, not shown, ends a line.</p>
+{{ASCII}}
+<p>Other characters take two to four bytes. The first byte tells you how many: <code>c2</code> to <code>df</code> begins two, <code>e0</code> to <code>ef</code> three, <code>f0</code> to <code>f4</code> four. Every following byte is <code>80</code> to <code>bf</code>. To find the character's number, drop the marker bits (<code>110</code>, <code>1110</code> or <code>11110</code> from the first byte, <code>10</code> from each other byte) and join what remains. The numbers are those of the Unicode standard, a table of every script we knew of.</p>
+<div class="note">Not every script anyone knew of. If yours is missing, the page images are what you want. <b>M.L.</b></div>
+
+<h2><small>Part 3</small>Arithmetic that never overflows</h2>
+<p>To draw our curve we must add, subtract, multiply and divide. Ordinary numbers will not do: they grow, and they leave fractions. We use a different arithmetic, in which there are exactly 256 numbers, the bytes, and every answer is again a byte.</p>
+<div class="rule"><p><strong>Adding</strong> is ⊕.</p><p><strong>Subtracting</strong> is also ⊕.</p><p><strong>Multiplying and dividing</strong> use the two tables that follow.</p></div>
+<p>To <strong>multiply</strong> two bytes: if either is 0, the answer is 0. Otherwise look up both in the Log table, add the two results as ordinary numbers, subtract 255 if the sum is 255 or more, and look up that number in the Power table.</p>
+<p>To <strong>divide</strong>: if the first is 0, the answer is 0. Never divide by 0. Otherwise subtract the second log from the first, add 255 if the result is negative, and look it up in the Power table.</p>
+<pre>{{MULEX}}</pre>
+<h3>Where the tables come from</h3>
+<p>You can rebuild them, and you should, because printers make mistakes. Start with 1. Double it, over and over. Whenever the result passes 255, ⊕ it with <code>0x11d</code>. The 255 values you pass through are the Power table, in order from 0. The Log table is the same list looked up the other way round: find the value, and read off its position.</p>
+<p>In base ten, where <code>0x11d</code> is 285, it begins:</p>
+<pre>1, 2, 4, 8, 16, 32, 64, 128,
+256 is too large: 256 ⊕ 285 = 29,
+58, 116, 232,
+464 is too large: 464 ⊕ 285 = 205, ...</pre>
+<p>After 255 doublings you are back at 1. If you are not, look for your mistake before going on.</p>
+
+<h3 style="break-before:page">Power table</h3>
+<p>Entries are in base sixteen. The position is the row plus the column, in ordinary base ten.</p>
+{{EXP}}
+<h3 style="break-before:page">Log table</h3>
+<p>Find the byte by its first digit (row) and second digit (column). The entry is its log, in ordinary base ten. Zero has no log.</p>
+{{LOG}}
+
+<h2><small>Part 4</small>The curve, by hand</h2>
+<p>Here is the method at a size you can do on one sheet of paper. In the library, 30 bytes fix a curve and we mark 100 points. Here 3 bytes fix it and we mark 5.</p>
+<p>The work is the word <code>CAT</code>, which is the bytes <code>43 41 54</code>. We say that the curve has the value <code>43</code> at place 0, <code>41</code> at place 1 and <code>54</code> at place 2. The fragments are its values at the next five places, 3 to 7.</p>
+<div class="rule"><p><strong>The rule.</strong> Suppose you know the curve's values at some places, and you want its value at a place T. Each known place P has a <em>weight</em>. To find it, take every <em>other</em> known place Q, work out (T ⊕ Q) ÷ (P ⊕ Q), and multiply all of these together.</p><p>Multiply each known value by its weight. Add the results with ⊕. That is the value at T.</p></div>
+<p>All of this uses the arithmetic of Part 3. Places are bytes too.</p>
+<h3>Making the fragments</h3>
+<pre>{{CATENC}}</pre>
+<h3>Getting the word back</h3>
+<p>Now lose fragments 1 and 3, and lose the word. What is left is fragment 2 at place 4, fragment 4 at place 6, and fragment 5 at place 7. Use the same rule, with those three as the known places, and ask for places 0, 1 and 2.</p>
+<pre>{{CATDEC}}</pre>
+<p>There is no second method to learn. Making fragments and rebuilding the work are the same rule, asked from different sides.</p>
+<div class="note">Do this one by hand, even if you have a machine. It takes twenty minutes. After that you will not be afraid of the rest, and you can teach it. <b>E.V.</b></div>
+
+<h2><small>Part 5</small>Fingerprints</h2>
+<p>A <strong>fingerprint</strong> is 32 bytes worked out from any row of bytes, long or short. Change one letter of a book and the fingerprint comes out completely different. We know of no way to make two different works with the same one.</p>
+<p>In this library a work's fingerprint <em>is</em> its name. Nobody assigns it and nobody can take it away. If what you rebuilt has the fingerprint you were looking for, you have the right bytes, whoever gave them to you.</p>
+<p>The method is called SHA-256. It is long but not hard. Nobody does it by hand for pleasure.</p>
+<h3>The method</h3>
+<p>All numbers here are 32 bits, which is four bytes. <em>Add</em> means ordinary addition, throwing away anything past 32 bits. <em>Turn n</em> means move all bits n places right, with those that fall off the end coming back on the left. <em>Shift n</em> is the same, but what falls off is lost and zeros come in. <em>And</em> gives 1 where both bits are 1. <em>Not</em> swaps 0 and 1.</p>
+<ol>
+<li><strong>Pad.</strong> After the message put the byte <code>80</code>, then as many <code>00</code> bytes as it takes (perhaps none) for the total to be 8 short of a multiple of 64. Then put the message's original length <em>in bits</em>, as 8 bytes.</li>
+<li><strong>Start</strong> with the eight numbers H0 to H7 below.</li>
+<li><strong>For each block of 64 bytes,</strong> in order:
+<ul><li>Read it as sixteen numbers, W0 to W15. Make W16 to W63, each as<br><span class="m">W[t] = W[t−16] + s0 + W[t−7] + s1</span><br>where, with x = W[t−15] and y = W[t−2],<br><span class="m">s0 = turn7(x) ⊕ turn18(x) ⊕ shift3(x)</span><br><span class="m">s1 = turn17(y) ⊕ turn19(y) ⊕ shift10(y)</span></li>
+<li>Copy H0 to H7 into a, b, c, d, e, f, g, h.</li>
+<li>For t from 0 to 63, work out<br><span class="m">S1 = turn6(e) ⊕ turn11(e) ⊕ turn25(e)</span><br><span class="m">ch = (e and f) ⊕ ((not e) and g)</span><br><span class="m">T1 = h + S1 + ch + K[t] + W[t]</span><br><span class="m">S0 = turn2(a) ⊕ turn13(a) ⊕ turn22(a)</span><br><span class="m">mj = (a and b) ⊕ (a and c) ⊕ (b and c)</span><br><span class="m">T2 = S0 + mj</span><br>then, all at once: h takes g, g takes f, f takes e, e takes d + T1, d takes c, c takes b, b takes a, a takes T1 + T2.</li>
+<li>Add a to H0, b to H1, and so on to h and H7.</li></ul></li>
+<li><strong>The fingerprint</strong> is H0 to H7 written one after another.</li>
+</ol>
+<h3>The constants</h3>
+<p>H0 to H7 are the first 32 bits after the point in the square roots of the first eight primes (2, 3, 5 … 19). K[0] to K[63] are the same for the <em>cube</em> roots of the first sixty-four primes (2 … 311). So these can be checked too.</p>
+<p>H0 to H7:</p>{{H}}
+<p>K[0] to K[63], reading across:</p>{{KT}}
+<h3>Check yourself</h3>
+<pre>{{SHAEX}}</pre>
+
+<h2><small>Part 6</small>What a fragment looks like</h2>
+<p>A fragment is a header of 88 bytes, followed by a body. Counting starts from 0.</p>
+<table><tr><th style="width:17%">Bytes</th><th>Meaning</th></tr>
+<tr><td>0–7</td><td>The characters <code>LASTCOPY</code></td></tr>
+<tr><td>8</td><td>Version of this format: 1</td></tr>
+<tr><td>9</td><td>0 if the work is open, 1 if it is sealed</td></tr>
+<tr><td>10</td><td>How many fragments were made: 100</td></tr>
+<tr><td>11</td><td>How many are needed: 30</td></tr>
+<tr><td>12</td><td>This fragment's number, 1 to 100</td></tr>
+<tr><td>13–15</td><td>Zero</td></tr>
+<tr><td>16–23</td><td>Length of the whole work in bytes</td></tr>
+<tr><td>24–55</td><td>Name of the work (its fingerprint)</td></tr>
+<tr><td>56–87</td><td>Check: the fingerprint of bytes 0–55 followed by the body</td></tr>
+<tr><td>88 on</td><td>The body</td></tr></table>
+<p>The body's length is the work's length divided by 30, rounded up. If it is not, or if the check does not match, the fragment is damaged. Put it aside and use another, for you can afford seventy missing. But put it aside, not away. If only one byte is wrong, you can find it by trying every change until the check comes right.</p>
+<h3>If the seal is set</h3>
+<p>Byte 9 is 1 when the bytes of the work were locked before the fragments were made. You can rebuild a sealed work, but what you get will look like noise. This booklet does not say how to open it, and that is not an oversight. Someone asked for it to be closed, and the people who can open it know who they are.</p>
+
+<h2><small>Part 7</small>Rebuilding a work</h2>
+<ol>
+<li>Gather fragments with the same name in bytes 24–55. Discard any that fail their check.</li>
+<li>Choose any thirty with different numbers. A fragment numbered J is the curve's value at <strong>place J + 29</strong>. So fragment 1 is at place 30, and fragment 100 is at place 129.</li>
+<li>Work out the weights for places 0 to 29, by the rule in Part 4. That is thirty weights for each of thirty places. They depend only on <em>which</em> fragments you chose, so you work them out once for the whole work.</li>
+<li>Take the first byte of each of the thirty bodies. Using the weights, find the values at places 0 to 29. Those are the first thirty bytes of the work, in order.</li>
+<li>Take the second byte of each body. That gives the next thirty. Go on to the end.</li>
+<li>Cut the result to the length given in bytes 16–23. The rest was padding, and is all zeros.</li>
+<li>Take the fingerprint of the result. If it is the work's name, you have the book.</li>
+</ol>
+<p>If the fingerprint is wrong, look first for a slip in your own working. If there is none, then a fragment passed its check and is false all the same, and somebody made it so on purpose. The check finds accidents. Only the name finds lies. </p><p>If you have more than thirty, leave out one at a time and try again. Once you have the book, make all its fragments afresh, and the false one will be the one that differs. Two fragments with the same name and number but different bodies are a sure sign that one is false. If you have exactly thirty, find another.</p>
+<h3>Making fragments from a work</h3>
+<p>Add zero bytes until the length is a multiple of 30. Each group of thirty bytes gives the curve's values at places 0 to 29. For each group, find the value at place J + 29, and that is one byte of fragment J's body.</p>
+<h3>Leave one behind</h3>
+<p>Once you have rebuilt a work, making one fresh fragment costs you almost nothing. Make the one that seems to be missing, and leave it somewhere it will be found. This is how the library heals. No one is in charge of it. It happens because people read.</p>
+<h3>A complete example</h3>
+<p>The work is this sentence of 48 bytes, with no line ending:</p>
+<pre>{{MOTTO}}</pre>
+<p>Its name is</p><pre>{{MNAME}}</pre>
+<p>It fills two groups of thirty, the second padded with twelve zeros, so each body is two bytes long. This is the whole of fragment 1:</p>
+<pre>{{FRAG1}}</pre>
+<p>And here are the bodies of all one hundred. Cross out any seventy. The sentence is still here.</p>
+{{BODIES}}
+<div class="note">This page was printed with every copy so that the booklet itself contains one book that cannot easily be lost. <b>M.L.</b></div>
+
+<h2><small>Part 8</small>When you do not have thirty</h2>
+<p>You will probably have too few. Nobody was ever supposed to have enough.</p>
+<p>There is no central list of who holds what. There was, in a sense, at various times, and it was always the first thing to go. But every fragment carries the name of its work, so any two people with two disks can find out whether they hold parts of the same book.</p>
+<h3>How to meet</h3>
+<ol>
+<li>Write a list of what you hold: for each fragment, the work's name and the fragment's number. Nothing else. Do not say where you keep them.</li>
+<li>Show the list to anyone who may have old disks. Libraries, universities, museums, retired engineers, the people who clear houses.</li>
+<li>Compare. Count <em>different</em> numbers under each name. The same number twice counts once.</li>
+<li>At thirty, rebuild. Then each of you leaves with fragments the other lacked.</li>
+<li>Before parting, copy each other's Index, and this booklet.</li>
+</ol>
+<p>Comparing names shows the other person what you hold. In a bad time that matters. If you are unsure of them, first compare only the first two bytes of each name. That is enough to learn whether it is worth a second meeting, and tells them much less.</p>
+<div class="note">It tells them less. It does not tell them nothing. Decide accordingly. <b>N.</b></div>
+<h3>If you are one short</h3>
+<p>Find another. Ask again in a year. Somebody has it.</p>
+<div class="note">Twenty-nine is the same as none. <b>E.V.</b></div>
+<h3>Look in unlikely places</h3>
+<p>Fragments have been left on purpose by software that read a book and tidied up after itself, and on machines whose owners never knew. Look on the servers of institutions that did a lot of reading. Look in places that are obliged to keep things and are not curious about what they are.</p>
+
+<h2><small>Part 9</small>Keeping the library</h2>
+<p>Everything before this page is about <em>reading</em>. This part is for a group that wants to <em>keep</em> works, as we did. If there are only a few of you, do not use it: keep whole copies, as in Part 10. It begins to make sense with several hundred keepers.</p>
+<h3>The roll</h3>
+<p>Each keeper writes a short public statement and takes its fingerprint. Those 32 bytes are the keeper's name. The roll is the list of names. A new name waits one full season before it counts.</p>
+<h3>The season</h3>
+<p>A season is half a year. Each has a <strong>season number</strong>, 32 bytes long, that nobody could have known in advance. Several people who do not trust each other each choose a secret, 32 bytes made by throwing dice or something as good, and publish its fingerprint. A secret that can be guessed is no use. When all have done so, they reveal the secrets. Put the secrets in order of their fingerprints, join them, and take the fingerprint of that.</p>
+<div class="note">The last person to reveal can see the answer first, and refuse to reveal if they dislike it. So agree beforehand that anyone who does this is struck from the roll, and that the season number is then made without them. This limits the cheating. It does not abolish it. <b>N.</b></div>
+<h3>The draw</h3>
+<p>Each work has one hundred seats, one per fragment. For seat J of a work, and for each keeper on the roll, take the fingerprint of these bytes joined together:</p>
+<pre>season number (32)  work's name (32)  J (1)  keeper's name (32)</pre>
+<p>Compare the results as numbers. The keeper with the <strong>lowest</strong> takes the seat and holds fragment J. Fill the seats in order from 1, skipping keepers who already have a seat for that work. Anyone can repeat the draw and get the same answer, so nobody has to be asked. If there are fewer keepers than seats, then once every keeper has a seat, start again with all of them.</p>
+<p>If two groups have different rolls, they will seat different keepers. The work is then kept twice. This is not a problem.</p>
+<pre>{{DRAW}}</pre>
+<h3>Keeping a seat</h3>
+<p>The draw for a work is made once, in the season it is admitted. After that a keeper holds the seat for as long as they answer. A fragment moves only when its keeper is lost, because every move costs something and may go wrong.</p>
+<div class="note">This rewards reliability. It is meant to. <b>E.V.</b></div>
+<h3>Watching and mending</h3>
+<p>Ask keepers at random for the fingerprint of a fresh random number joined to a fragment they hold. To know the right answer you must have prepared some questions in advance, while you held the fragment yourself. A good answer shows that the keeper can <em>get</em> the fragment. It does not show that they have their own copy.</p><p>If a keeper is silent for a month, call the seat lost, and pass it to the next lowest in the draw who has no seat for that work.</p>
+<p>If a work ever falls to 45 sound fragments, rebuild it at once and refill its lost seats. Do not wait for 30. At 30 you are one accident from the end.</p>
+
+<h2><small>Part 10</small>Satchels</h2>
+<p>A Satchel is a disk with whole books on it, as plain text, and a copy of the Index and of this booklet. You can read it with almost anything.</p>
+<ul>
+<li>Make two, of different makes, and keep them in different buildings.</li>
+<li>Call each file by its fingerprint. Once a year, read every file and see that the two still agree. A disk that is never read is a disk you are only hoping about.</li>
+<li>Every five years, copy both to new disks. Keep the old ones too.</li>
+<li>Tell one person where it is. Choose someone younger than you.</li>
+<li>Put a paper note with it saying what it is, in the language of the house.</li>
+</ul>
+<div class="rule"><p><strong>Never put into a Satchel anything about a living private person that they have not agreed to.</strong> A Satchel cannot be called back.</p></div>
+
+<h2><small>Part 11</small>What a work looks like inside</h2>
+<p>Once rebuilt, a work is just bytes. By custom it begins with a title page in plain text: one fact to a line, then one empty line, then the contents.</p>
+<pre>LASTCOPY WORK 1
+title: A Season Above the Weir
+maker: E. M. Harrow
+made: 1927
+scanned-from: printed copy, two owners, complete
+form: text
+
+</pre>
+<p>The <em>form</em> says how to read the contents:</p>
+<table><tr><th style="width:22%">Form</th><th>Contents</th></tr>
+<tr><td><code>text</code></td><td>UTF-8 text, as in Part 2</td></tr>
+<tr><td><code>grey</code></td><td>A picture. Four bytes give its width and four its height. Then one byte for each dot, from 0 for black to 255 for white, left to right and top to bottom.</td></tr>
+<tr><td>64 digits</td><td>Something more complicated. The digits are the name of another work, of form <code>text</code>, that explains it.</td></tr></table>
+<p>Sound, and most page images, are of this last kind. So no work depends on a format that the library does not also explain, and every chain of explanations ends in plain text.</p>
+<h3>The Index</h3>
+<p>The Index uses the same one-fact-to-a-line style, with an empty line between entries.</p>
+<pre>title: A Grammar of Oshel
+maker: Ruben Aalto
+made: 1974
+state: missing
+cited-by: 41
+note: The only full description of the language
+note: If you have this, please tell anyone</pre>
+<p>The <em>state</em> is <code>held</code> or <code>missing</code>. A held work also has a line beginning <code>name:</code>. Keep the missing ones. They are the most important entries, because they are the ones somebody can still do something about.</p>
+<div class="note">On what grounds is an entry ever removed from the list of missing things? <b>SCRIBE</b></div>
+<div class="note">Only one. Somebody finds it. <b>M.L.</b></div>
+
+<h2><small>Part 12</small>What this cannot do</h2>
+<p>We would rather you heard these from us.</p>
+<ul>
+<li><strong>It cannot survive an enemy who outnumbers you.</strong> If about two thirds of the names on the roll belong to one hand, that hand can close the library.</li>
+<li><strong>It cannot tell you that two keepers are two people.</strong> Nothing sent over a wire can. Go and meet them.</li>
+<li><strong>It cannot tell you that a book is true.</strong> It can tell you that the book has not changed.</li>
+<li><strong>It does not keep a secret.</strong> A single fragment is not readable, but it is not locked either. Someone who already has the work, or can guess it, can tell exactly what your fragment came from.</li>
+<li><strong>It does not protect you from the law.</strong> That you cannot read what you hold is a fact. It is not a defence.</li>
+<li><strong>It cannot take back what has been read.</strong></li>
+</ul>
+<h3>What we left out</h3>
+<p>We have not described how keepers sign their statements, how machines find and speak to each other, or how works are sealed. All three will be done differently by the time you read this. None is needed to rebuild a book.</p>
+<h3>When fingerprints fail</h3>
+<p>Some day someone will learn to make two works with one name. Before then, go through the Index and give every work a second name by a better method, while the first can still be trusted. If you are reading this afterwards and nobody did, believe the oldest copy.</p>
+
+<h2><small>Part 13</small>Building it again</h2>
+<p>If you have a machine you can instruct, this order works. Do not go on to the next step until the check comes out right.</p>
+<table><tr><th style="width:6%"></th><th>Build</th><th>Check it against</th></tr>
+<tr><td>1</td><td>The Power and Log tables</td><td>Part 3. Back to 1 after 255 doublings</td></tr>
+<tr><td>2</td><td>Multiply and divide</td><td>For every a and every b except 0, a × b ÷ b = a</td></tr>
+<tr><td>3</td><td>The weights</td><td><code>CAT</code>, Part 4</td></tr>
+<tr><td>4</td><td>Fingerprints</td><td>The examples in Part 5</td></tr>
+<tr><td>5</td><td>Reading a fragment</td><td>Fragment 1, Part 7</td></tr>
+<tr><td>6</td><td>Rebuilding</td><td>Any thirty bodies in Part 7</td></tr>
+<tr><td>7</td><td>Making fragments</td><td>All hundred bodies in Part 7</td></tr>
+<tr><td>8</td><td>The draw, if you will keep works</td><td>The example in Part 9</td></tr></table>
+<p>Then write it once more, without looking at the first, or ask a friend to do it. If the two disagree, one of you has found an error, perhaps ours. Everything that has one copy is already partly lost, and that includes programs.</p>
+<h3>Checking this booklet</h3>
+<p>This booklet cannot contain its own fingerprint. Ask two people who got their copies from different places. Write here what they tell you.</p>
+<div class="blank"></div><div class="blank"></div>
+<h3>Passing it on</h3>
+<p>You may copy, translate, shorten or correct this. If you change the arithmetic, change the version number in byte 8, so that nobody is misled. If you change the words, sign your change, as we have.</p>
+
+<h2>About this booklet</h2>
+<p>This booklet belongs to a novel, <em>The Index of Missing Things</em>. Last Copy, its library and its founders are fictional, and so are E. M. Harrow, Ruben Aalto and the language called Oshel. There is no network to join. Nobody will ever ask you for storage, money or files.</p>
+<p>The arithmetic is real. The tables, examples and fingerprints were worked out by a program, and everything in Parts 2 to 7, and the draw in Part 9, can be built and checked as written. The rest of Part 9 is a design, not a tested system.</p>
+<p>The method of Parts 1 to 4 is that of I. S. Reed and G. Solomon, “Polynomial Codes over Certain Finite Fields” (1960). SHA-256 is a published United States standard, FIPS 180-4. The idea of slowing a library down so that its enemies must be patient is owed to the LOCKSS project, which is a real system run by real librarians, and deserves your support.</p>
+<p style="margin-top:12mm"><em>Someone once thought this was worth remembering.</em></p>
+</body></html>
