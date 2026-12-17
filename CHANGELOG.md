@@ -4,6 +4,10 @@ Story time is in seasons. A season is half a year.
 
 <!-- newest first -->
 
+## 0.8 (season 5)
+
+- Evna.
+
 ## 0.7 (season 4)
 
 - Satchels: whole books in a cupboard.
