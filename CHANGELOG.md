@@ -4,6 +4,10 @@ Story time is in seasons. A season is half a year.
 
 <!-- newest first -->
 
+## 0.7 (season 4)
+
+- Satchels: whole books in a cupboard.
+
 ## 0.6 (season 3)
 
 - Seats are drawn by lot, and anyone can repeat the draw.

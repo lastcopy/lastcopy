@@ -16,6 +16,15 @@ python3 -m lastcopy join fragments copy.txt
 
 Delete any seventy files from `fragments` before the second line.
 
+## No algebra
+
+For text, do this instead. Make two, and keep them in different buildings.
+
+```
+python3 -m lastcopy.satchel pack satchel-one *.txt
+python3 -m lastcopy.satchel check satchel-one satchel-two
+```
+
 ## Durability
 
 We do not give a figure. We keep [a list of things that would kill us](docs/what-would-kill-us.md).
