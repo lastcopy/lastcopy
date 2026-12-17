@@ -12,6 +12,8 @@ def main(argv):
     if len(argv) != 3 or argv[0] not in ("split", "join"):
         return __doc__
     src, dst = map(pathlib.Path, argv[1:])
+    if dst.exists():
+        return f"{dst} already exists; choose a new name"
     if argv[0] == "split":
         fragments = pack(src.read_bytes())
         dst.mkdir()

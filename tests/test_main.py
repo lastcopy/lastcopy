@@ -24,3 +24,9 @@ class CommandLine(unittest.TestCase):
             p.unlink()
         self.assertEqual(self.run_it("join", self.dir / "f", self.dir / "out"), 0)
         self.assertEqual((self.dir / "out").read_bytes(), self.book.read_bytes())
+
+    def test_never_overwrites(self):
+        self.run_it("split", self.book, self.dir / "f")
+        before = self.book.read_bytes()
+        self.assertIn("already exists", self.run_it("join", self.dir / "f", self.book))
+        self.assertEqual(self.book.read_bytes(), before)
