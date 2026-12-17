@@ -1,5 +1,6 @@
 """Fragments: an 88-byte header, then a body. A work's name is its fingerprint."""
 import hashlib
+from itertools import combinations, islice
 from .curve import K, N, decode, encode
 
 MAGIC, VERSION, HEAD = b"LASTCOPY", 1, 88
@@ -35,15 +36,17 @@ def unpack(f):
     return f[24:56], length, f[9] == 1, f[12], f[HEAD:]
 
 
-def rebuild(fragments):
-    """{work's name: the work}, for every work with enough sound fragments."""
+def rebuild(fragments, tries=1000):
+    """{work's name: the work}. If a forged fragment got in, other sets of thirty are tried."""
     piles = {}
     for f in filter(None, map(unpack, fragments)):
-        piles.setdefault(f[:3], {})[f[3]] = f[4]
+        piles.setdefault(f[:3], set()).add(f[3:])
     done = {}
-    for (name, length, _), bodies in piles.items():
-        if len(bodies) >= K:
-            data = decode(bodies, length)
-            if sha(data) == name:
-                done[name] = data
+    for (name, length, _), got in piles.items():
+        for pick in islice(combinations(sorted(got), K), tries):
+            if len({j for j, _ in pick}) == K:
+                data = decode(dict(pick), length)
+                if sha(data) == name:
+                    done[name] = data
+                    break
     return done
