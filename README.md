@@ -7,6 +7,10 @@ Last Copy turns a file into a hundred fragments, any thirty of which give it bac
 It needs Python 3.9 or newer and nothing else.
 
 <!-- use -->
+## Durability
+
+If one custodian in five vanished on the same day, the chance of losing a given work would be less than one in 10^27.
+
 ## Tests
 
 ```
