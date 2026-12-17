@@ -13,4 +13,4 @@
 | `tessellate` | A student with a thesis to write |
 | `grumbacher` | A retired storage engineer. Usually right |
 
-`Last Copy project` is the novel's author.
+`Last Copy project` is the novel's author, George Adams.
