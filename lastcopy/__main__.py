@@ -6,6 +6,7 @@
 import pathlib
 import sys
 from .fragment import pack, rebuild
+from .plainly import run
 
 
 def main(argv):
@@ -22,6 +23,8 @@ def main(argv):
         print(f"100 fragments of {fragments[0][24:56].hex()}")
     else:
         works = rebuild(p.read_bytes() for p in sorted(src.iterdir()) if p.is_file())
+        if not works:
+            return f"nothing in {src} can be rebuilt; it takes thirty fragments of the same work"
         if len(works) != 1:
             return f"rebuilt {len(works)} works; expected exactly 1"
         name, data = works.popitem()
@@ -31,4 +34,4 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(run(main))

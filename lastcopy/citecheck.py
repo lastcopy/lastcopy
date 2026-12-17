@@ -10,6 +10,7 @@ import pathlib
 import sys
 from .curve import N
 from .fragment import pack, rebuild, unpack
+from .plainly import run
 
 PLAIN = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"', "\u00a0": " "})
 
@@ -57,4 +58,4 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(run(main))

@@ -9,11 +9,13 @@ It needs Python 3.9 or newer and nothing else.
 ## Try it
 
 ```
-python3 -m lastcopy split book.txt fragments
-python3 -m lastcopy join fragments copy.txt
+python3 -m lastcopy split README.md fragments
+python3 -m lastcopy join fragments copy.md
 ```
 
-Delete any seventy files from `fragments` before the second line.
+Delete any seventy files from `fragments` before the second line. `copy.md` will be the same as `README.md`.
+
+Any file of your own will do in place of `README.md`. That one is used here because you already have it.
 
 ## Check a quotation
 
