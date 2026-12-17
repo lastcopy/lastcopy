@@ -16,6 +16,14 @@ python3 -m lastcopy join fragments copy.txt
 
 Delete any seventy files from `fragments` before the second line.
 
+## Check a quotation
+
+```
+python3 -m lastcopy.citecheck fragments quotes.txt
+```
+
+Rebuilds the work from the folder `fragments` and looks for each line of `quotes.txt` in it. **By default it then adds one missing fragment to that same folder**, says so, and writes nowhere else. `--leave-nothing` turns this off.
+
 ## No algebra
 
 For text, do this instead. Make two, and keep them in different buildings.

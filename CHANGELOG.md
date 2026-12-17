@@ -4,6 +4,11 @@ Story time is in seasons. A season is half a year.
 
 <!-- newest first -->
 
+## citecheck 0.9 (season 7)
+
+- Forgives smart quotes and odd spacing.
+- Leave one behind (default: on).
+
 ## Booklet, first edition (season 6)
 
 - How to read the library, and how to build it again. 33 pages. Print it.
