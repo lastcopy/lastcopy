@@ -18,7 +18,7 @@ Delete any seventy files from `fragments` before the second line.
 
 ## Durability
 
-If one custodian in five vanished on the same day, the chance of losing a given work would be less than one in 10^27.
+We do not give a figure. We keep [a list of things that would kill us](docs/what-would-kill-us.md).
 
 ## Tests
 
