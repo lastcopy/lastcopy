@@ -40,6 +40,29 @@ cmp README.md copy.md
 
 On Windows, type `python` for `python3`, delete the files in Explorer, and use `fc` for `cmp`.
 
+## A whole library on one computer
+
+Folders stand in for the people who keep fragments. Nothing leaves your machine.
+
+```
+python3 -m lastcopy.library new shelf
+python3 -m lastcopy.library add shelf README.md LICENSE booklet/booklet.pdf
+python3 -m lastcopy.library find shelf booklet
+```
+
+`new` makes a folder called `shelf`, with 150 keepers in `shelf/keepers`, a catalogue and a roll. `add` takes any files, of any kind, and gives each book's hundred fragments to a hundred keepers chosen by lot. The same file added twice is kept once. It is slow: about five seconds for a megabyte.
+
+Now delete half of the folders in `shelf/keepers`, any half, and ask what is left:
+
+```
+python3 -m lastcopy.library count shelf
+python3 -m lastcopy.library get shelf booklet copy.pdf
+```
+
+Every book should still be safe, with about fifty fragments each, and `copy.pdf` is the booklet. Delete half of what remains and count again. Most of the books will be lost, and it will say so.
+
+`shelf/CATALOGUE.txt` is plain text, and a reader needs only that and `shelf/ROLL.txt` to work out which keeper to ask for which fragment.
+
 ## Check a quotation
 
 ```
