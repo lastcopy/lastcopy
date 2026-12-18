@@ -6,7 +6,7 @@ import hashlib, html, os, pathlib, re, shutil, subprocess, sys
 from math import isqrt
 from types import SimpleNamespace
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from lastcopy import curve, draw, fragment, gf
+from lastcopy import curve, draw, fragment, gf, sign
 
 R = SimpleNamespace(**(vars(gf) | vars(curve) | vars(fragment) | vars(draw)))
 
@@ -98,6 +98,20 @@ S["DRAW"] = ("A small draw to check against: six keepers, three seats.\n"
              "Keepers: fingerprints of the texts  keeper 1  to  keeper 6\n"
              "Work: the sentence in Part 7\n\n" +
              "\n".join(f"Seat {j} goes to keeper {roll.index(c) + 1}; its result begins {hx(R.sha(season + R.sha(motto) + bytes([j]) + c)[:4])}" for j, c in enumerate(seats, 1)))
+
+seed, levels, edition = R.sha(b"a secret"), 2, 2
+said = (f"LASTCOPY EDITION 1\nedition: {edition}\ncatalogue: {R.sha(motto).hex()}\nroll: {R.sha(b'').hex()}\n").encode()
+signed = sign.sign(seed, levels, edition - 1, said)
+assert sign.verify(sign.key(seed, levels), said, signed) == edition - 1 and len(signed) == 4 + 512 * 32 + levels * 32
+first = sign.bits(said)[:8]
+S["SIGN"] = ("A small key to check against: four sets, so two halvings.\n"
+             "Seed: the fingerprint of the text  a secret\n\n"
+             f"The key:\n{blk(sign.key(seed, levels))}\n\n"
+             f"The note is edition {edition}. Its catalogue is the sentence\nin Part 7, and its roll is the empty message. The note's fingerprint:\n{blk(R.sha(said))}\n"
+             f"Its first eight bits are {''.join(map(str, first))}, so pair 0 shows its {first[0]}:\n{blk(signed[4:36])}\n\n"
+             f"It is signed with set {edition - 1}, whose leaf is:\n{blk(sign.tree(seed, levels)[0][edition - 1])}\n\n"
+             "The path:\n" + "\n".join(blk(signed[-32 * k:][:32]) for k in range(levels, 0, -1)) + "\n\n"
+             f"The fingerprint of the whole signature, {len(signed):,} bytes:\n{blk(R.sha(signed))}")
 
 tpl = (here / "template.html").read_text()
 heads = [re.sub("<.*?>", "|", h).strip("|").split("||") for h in re.findall(r"<h2>(.*?)</h2>", tpl)]

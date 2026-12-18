@@ -63,6 +63,19 @@ Every book should still be safe, with about fifty fragments each, and `copy.pdf`
 
 `shelf/CATALOGUE.txt` is plain text, and a reader needs only that and `shelf/ROLL.txt` to work out which keeper to ask for which fragment.
 
+### Who says so
+
+`new` prints a key, which is sixty-four letters and digits. Each time books are added, the catalogue is signed as a new edition, and nothing is read from a catalogue that the key did not sign. Change a title in `shelf/CATALOGUE.txt` by hand, and then try `find`. It will refuse.
+
+```
+python3 -m lastcopy.library check shelf
+python3 -m lastcopy.library check shelf THE-KEY-YOU-WROTE-DOWN
+```
+
+The first only shows that the folder agrees with itself. A forger can replace everything in it, key included, so the second is the one that counts.
+
+The signatures are made of fingerprints and nothing else: Lamport's one-time signatures (1979) under a Merkle tree (1979). They are large, 16,708 bytes, and a key signs 1,024 editions and then stops. The secret is in `shelf/librarian`. Delete that folder, and the library can still be read, but nothing can be added. LMS (RFC 8554) and XMSS (RFC 8391) are the same idea done by professionals, and anything real should use one of those. Ours is here because it can be explained on five pages of the booklet, Part 12, and checked by hand.
+
 ## Check a quotation
 
 ```

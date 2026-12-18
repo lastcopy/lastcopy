@@ -4,6 +4,14 @@ Story time is in seasons. A season is half a year.
 
 <!-- newest first -->
 
+## Outside the story (December 2026)
+
+These were added after real people tried the program. They have no season.
+
+- The first command in the README works as written, and says where it put things.
+- A whole small library on one computer: `python3 -m lastcopy.library`.
+- Catalogues are signed. Booklet, Part 12. The booklet is now 38 pages.
+
 ## citecheck 0.9 (season 7)
 
 - Forgives smart quotes and odd spacing.

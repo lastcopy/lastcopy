@@ -4,6 +4,8 @@ import pathlib
 import shutil
 import tempfile
 import unittest
+from unittest import mock
+from lastcopy import library
 from lastcopy.library import catalogue, held, main, seats
 
 
@@ -14,6 +16,9 @@ class Library(unittest.TestCase):
         self.dir = pathlib.Path(tmp.name)
         self.lib = self.dir / "library"
         self.books = {}
+        few = mock.patch.object(library, "HEIGHT", 2)  # a key for four editions is made quickly
+        few.start()
+        self.addCleanup(few.stop)
         for title, text in (("The Hut.txt", b"wood, matches, salt\n" * 30), ("Goats, a Manual.pdf", bytes(range(256)) * 9),
                             ("The Hut, again.txt", b"wood, matches, salt\n" * 30)):
             (self.dir / title).write_bytes(text)
@@ -86,3 +91,58 @@ class Library(unittest.TestCase):
         self.say("count", self.lib)
         self.say("find", self.lib, "hut")
         self.assertEqual(sorted(p.name for p in self.dir.iterdir()), before)
+
+    def test_a_changed_catalogue_is_not_read(self):
+        self.say("add", self.lib, self.dir / "The Hut.txt")
+        self.assertEqual(self.say("check", self.lib)[0], 0)
+        for name in ("CATALOGUE.txt", "ROLL.txt"):
+            f = self.lib / name
+            true = f.read_text()
+            f.write_text(true.replace("The Hut", "The Hat").replace("keeper-0001", "keeper-9999"))
+            for command in (["find"], ["count"], ["check"], ["get", "h", self.dir / "out"], ["add", self.dir / "Goats, a Manual.pdf"]):
+                self.assertIn("Somebody has changed it", self.say(command[0], self.lib, *command[1:])[0], (name, command))
+            f.write_text(true)
+        self.assertFalse((self.dir / "out").exists())
+        self.assertEqual(len(catalogue(self.lib)), 1)
+
+    def test_a_forger_with_another_key_is_caught_by_the_key_you_wrote_down(self):
+        self.say("add", self.lib, self.dir / "The Hut.txt")
+        mine = (self.lib / "KEY.txt").read_text().strip()
+        self.assertEqual(self.say("check", self.lib, mine)[0], 0)
+        self.say("new", self.dir / "forgery", 60)
+        self.say("add", self.dir / "forgery", self.dir / "Goats, a Manual.pdf")
+        self.assertEqual(self.say("check", self.dir / "forgery")[0], 0)  # it agrees with itself
+        self.assertIn("another key", self.say("check", self.dir / "forgery", mine)[0])
+        (self.dir / "forgery" / "KEY.txt").write_text(mine + "\n")  # and it cannot borrow ours
+        self.assertIn("was not signed by the key", self.say("find", self.dir / "forgery")[0])
+
+    def test_without_the_secret_it_can_be_read_and_not_added_to(self):
+        self.say("add", self.lib, self.dir / "The Hut.txt")
+        shutil.rmtree(self.lib / "librarian")
+        self.assertEqual(self.say("get", self.lib, "hut", self.dir / "out.txt")[0], 0)
+        self.assertIn("nobody here can sign", self.say("add", self.lib, self.dir / "Goats, a Manual.pdf")[0])
+        self.assertEqual(len(catalogue(self.lib)), 1)
+
+    def test_every_edition_has_its_own_number_and_the_key_runs_out(self):
+        numbers = [self.say("check", self.lib)[1].split()[1].rstrip(",")]
+        for n in range(4):
+            (self.dir / f"{n}.txt").write_bytes(b"book %d" % n)
+            said = self.say("add", self.lib, self.dir / f"{n}.txt")
+            if n < 3:
+                numbers.append(self.say("check", self.lib)[1].split()[1].rstrip(","))
+        self.assertEqual(numbers, ["1", "2", "3", "4"])
+        self.assertIn("all 4 of its editions", said[0])
+        self.assertEqual(len(catalogue(self.lib)), 3)
+        self.say("add", self.lib, self.dir / "0.txt")  # nothing new, so nothing is signed
+        self.assertEqual(self.say("check", self.lib)[1].split()[1], "4,")
+
+    def test_an_old_edition_still_checks_which_is_why_you_remember_the_number(self):
+        self.say("add", self.lib, self.dir / "The Hut.txt")
+        old = {n: (self.lib / n).read_bytes() for n in ("CATALOGUE.txt", "EDITION.txt")}
+        self.say("add", self.lib, self.dir / "Goats, a Manual.pdf")
+        self.assertIn("edition 3", self.say("check", self.lib)[1])
+        for n, was in old.items():
+            (self.lib / n).write_bytes(was)
+        code, said = self.say("check", self.lib)
+        self.assertEqual(code, 0)
+        self.assertIn("edition 2", said)

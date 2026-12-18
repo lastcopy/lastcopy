@@ -262,7 +262,55 @@ note: If you have this, please tell anyone</pre>
 <div class="note">On what grounds is an entry ever removed from the list of missing things? <b>SCRIBE</b></div>
 <div class="note">Only one. Somebody finds it. <b>M.L.</b></div>
 
-<h2><small>Part 12</small>What this cannot do</h2>
+<h2><small>Part 12</small>Who says so</h2>
+<p>A fingerprint tells you that a book has not changed. It cannot do the same for the catalogue, because the catalogue changes whenever a book is added, and then its fingerprint is a new one. So whoever keeps a catalogue <strong>signs</strong> it, and you check the signature against a <strong>key</strong> that you got from them beforehand.</p>
+<p>The signatures here are made of fingerprints and nothing else. If you can do Part 5, you can check one.</p>
+<h3>Signing once</h3>
+<p>The signer makes 512 secrets of 32 bytes each, in 256 pairs, numbered 0 to 255. The two secrets of a pair are called its 0 and its 1. The signer publishes the fingerprint of every secret, and keeps the secrets. Those 512 fingerprints are the <strong>public halves</strong>.</p>
+<p>To sign a message, take its fingerprint and write it as 256 bits, beginning with the highest bit of the first byte. The first bit belongs to pair 0, the next to pair 1, and so on. For each pair, show one secret: its 0 if the bit is 0, and its 1 if the bit is 1.</p>
+<p>To check, take the fingerprint of each secret shown. It must be the public half that it claims to be. Only the signer could have shown them, because nobody can work back from a fingerprint to what it was made from.</p>
+<div class="rule"><p><strong>One set of secrets signs one message, and never another.</strong> A signature shows half of the secrets. Two signatures on different messages show about three quarters between them, and a forger can sign with those.</p></div>
+<h3>Signing many times</h3>
+<p>So the signer makes many sets, numbered from 0. The count must be 2, 4, 8 or some further doubling. Ours is 1,024.</p>
+<p>For each set, join its 512 public halves in order: pair 0's 0, pair 0's 1, pair 1's 0, and so on. Put the single byte <code>00</code> in front and take the fingerprint. This is the set's <strong>leaf</strong>.</p>
+<p>Take the leaves two at a time: 0 with 1, 2 with 3. For each two, take the fingerprint of the byte <code>01</code>, then the left one, then the right one. Now there are half as many. Do the same again, until there is one. That one is the key. It is 32 bytes long, and it is all that a reader has to keep.</p>
+<p>A signature made with set N is these bytes:</p>
+<pre>N                                               4
+for each pair, from 0 to 255:
+    the secret shown                           32
+    the public half of the secret not shown    32
+the path, one fingerprint for each halving     32 each</pre>
+<p>The path gives the checker what they cannot work out: at each halving, the neighbour of the fingerprint they have just made. With 1,024 sets there are ten halvings, and a signature is 16,708 bytes.</p>
+<h3>Checking a signature</h3>
+<ol>
+<li>Take the fingerprint of the message, as 256 bits.</li>
+<li>For each pair, take the fingerprint of the secret shown. If the pair's bit is 0, that is the pair's 0, and the other value given is its 1. If the bit is 1, it is the other way round.</li>
+<li>Join all 512 in order, with <code>00</code> in front, and take the fingerprint. That is the leaf.</li>
+<li>Go up the path with N. If N is even, yours is the left one: take the fingerprint of <code>01</code>, yours, the path's. If N is odd, yours is the right one: <code>01</code>, the path's, yours. Then halve N, dropping any remainder, and take the next fingerprint on the path.</li>
+<li>When the path is used up, what you have must be the key. If it is not, this key did not sign this message.</li>
+</ol>
+<h3>What is signed</h3>
+<p>Each edition of a catalogue has a note of four lines, and it is the note that is signed. Every line ends with the byte <code>0a</code>.</p>
+<pre>LASTCOPY EDITION 1
+edition: 3
+catalogue: the fingerprint of the catalogue, as 64 digits
+roll: the fingerprint of the roll, as 64 digits</pre>
+<p>Edition 1 is signed with set 0, edition 2 with set 1, and so on. So a set cannot be used twice unless two editions have the same number, and anyone can see that. If the number in the note and the N of the signature do not go together, refuse it.</p>
+<h3>Check yourself</h3>
+<pre>{{SIGN}}</pre>
+<p>In our program the secret of set N, pair J, side S is the fingerprint of a seed of 32 bytes, then N as 4 bytes, then J and S as one byte each. You need not do the same. Nobody outside can tell how a signer's secrets were made, so long as they cannot be guessed.</p>
+<h3>What a signature does not tell you</h3>
+<ul>
+<li><strong>That the catalogue is true.</strong> It tells you who said so.</li>
+<li><strong>That it is the newest.</strong> An old edition is signed as well as a new one is. Remember the number of the last edition you saw, and distrust a lower one.</li>
+<li><strong>Whose key it is.</strong> Anybody can make a key. Get it from the person, or from paper, and never from the place where you got the catalogue.</li>
+</ul>
+<p>If the secrets are stolen, the thief can sign with every number that has not been used. If they are lost, there will be no more editions under that key, and every book already kept is as safe as it was. Of the two, hope for the second. When a key has few numbers left, use one of them to sign a note that names the next key.</p>
+<p>There is no key that belongs to the library. There are the keys of people who keep catalogues, and you decide which of them to believe.</p>
+<div class="note">This needs nothing but fingerprints, which is why we chose it. It also fails when they do. See the end of Part 13. <b>N.</b></div>
+<div class="note">I have signed for a great many books. It never made one of them true. <b>M.L.</b></div>
+
+<h2><small>Part 13</small>What this cannot do</h2>
 <p>We would rather you heard these from us.</p>
 <ul>
 <li><strong>It cannot survive an enemy who outnumbers you.</strong> If about two thirds of the names on the roll belong to one hand, that hand can close the library.</li>
@@ -273,11 +321,11 @@ note: If you have this, please tell anyone</pre>
 <li><strong>It cannot take back what has been read.</strong></li>
 </ul>
 <h3>What we left out</h3>
-<p>We have not described how keepers sign their statements, how machines find and speak to each other, or how works are sealed. All three will be done differently by the time you read this. None is needed to rebuild a book.</p>
+<p>We have not described how machines find and speak to each other, or how works are sealed. Both will be done differently by the time you read this. Neither is needed to rebuild a book.</p>
 <h3>When fingerprints fail</h3>
 <p>Some day someone will learn to make two works with one name. Before then, go through the Index and give every work a second name by a better method, while the first can still be trusted. If you are reading this afterwards and nobody did, believe the oldest copy.</p>
 
-<h2><small>Part 13</small>Building it again</h2>
+<h2><small>Part 14</small>Building it again</h2>
 <p>If you have a machine you can instruct, this order works. Do not go on to the next step until the check comes out right.</p>
 <table><tr><th style="width:6%"></th><th>Build</th><th>Check it against</th></tr>
 <tr><td>1</td><td>The Power and Log tables</td><td>Part 3. Back to 1 after 255 doublings</td></tr>
@@ -287,7 +335,8 @@ note: If you have this, please tell anyone</pre>
 <tr><td>5</td><td>Reading a fragment</td><td>Fragment 1, Part 7</td></tr>
 <tr><td>6</td><td>Rebuilding</td><td>Any thirty bodies in Part 7</td></tr>
 <tr><td>7</td><td>Making fragments</td><td>All hundred bodies in Part 7</td></tr>
-<tr><td>8</td><td>The draw, if you will keep works</td><td>The example in Part 9</td></tr></table>
+<tr><td>8</td><td>The draw, if you will keep works</td><td>The example in Part 9</td></tr>
+<tr><td>9</td><td>Checking a signature</td><td>The example in Part 12</td></tr></table>
 <p>Then write it once more, without looking at the first, or ask a friend to do it. If the two disagree, one of you has found an error, perhaps ours. Everything that has one copy is already partly lost, and that includes programs.</p>
 <h3>Checking this booklet</h3>
 <p>This booklet cannot contain its own fingerprint. Ask two people who got their copies from different places. Write here what they tell you.</p>
@@ -297,7 +346,7 @@ note: If you have this, please tell anyone</pre>
 
 <h2>About this booklet</h2>
 <p>This booklet belongs to a novel, <em>The Index of Missing Things</em>. Last Copy, its library and its founders are fictional, and so are E. M. Harrow, Ruben Aalto and the language called Oshel. There is no network to join. Nobody will ever ask you for storage, money or files.</p>
-<p>The arithmetic is real. The tables, examples and fingerprints were worked out by a program, and everything in Parts 2 to 7, and the draw in Part 9, can be built and checked as written. The rest of Part 9 is a design, not a tested system.</p>
+<p>The arithmetic is real. The tables, examples and fingerprints were worked out by a program, and everything in Parts 2 to 7, the draw in Part 9 and the signatures in Part 12 can be built and checked as written. The rest of Part 9 is a design, not a tested system.</p>
 <p>The method of Parts 1 to 4 is that of I. S. Reed and G. Solomon, “Polynomial Codes over Certain Finite Fields” (1960). SHA-256 is a published United States standard, FIPS 180-4. The idea of slowing a library down so that its enemies must be patient is owed to the LOCKSS project, which is a real system run by real librarians, and deserves your support.</p>
 <p style="margin-top:12mm"><em>Someone once thought this was worth remembering.</em></p>
 </body></html>
