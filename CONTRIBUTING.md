@@ -26,4 +26,8 @@ You keep your copyright. Code comes in under the MIT licence and booklet text un
 
 ## Security
 
-Nothing here listens on a network or holds a secret. If you find a way to make it write outside the folder it was given, please open an issue.
+Nothing here listens on a network or holds a secret. Most flaws belong in an issue. For the few that do not, see [SECURITY.md](SECURITY.md).
+
+## Writing to the author
+
+<George.Adams@indexofmissingthings.com>. Issues are better for anything about the code, because other people can read the answer.
