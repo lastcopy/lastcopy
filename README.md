@@ -16,12 +16,12 @@ Open a terminal in this folder, the one with `README.md` in it.
 python3 -m lastcopy split README.md fragments
 ```
 
-It makes a new folder here called `fragments`, with a hundred files in it, `000.fragment` to `099.fragment`. `README.md` is not touched. It also prints a fingerprint, which is sixty-four letters and digits.
+It makes a new folder here called `fragments`, with a hundred files in it, `001.fragment` to `100.fragment`. `README.md` is not touched. It also prints a fingerprint, which is sixty-four letters and digits.
 
-**2. Destroy most of them.** Delete any seventy of the hundred files, by hand or like this, which removes the first seventy:
+**2. Destroy most of them.** Delete any seventy of the hundred files, by hand or like this, which removes numbers 30 to 99:
 
 ```
-rm fragments/0[0-6]*
+rm fragments/0[3-9]*
 ```
 
 **3. Rebuild the file from the thirty that are left.**
