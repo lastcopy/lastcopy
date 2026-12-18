@@ -20,16 +20,19 @@ def main(argv):
         dst.mkdir()
         for f in fragments:
             (dst / f"{f[12]:03}.fragment").write_bytes(f)
-        print(f"100 fragments of {fragments[0][24:56].hex()}")
+        print(f"100 fragments of {src} written to the new folder {dst}")
+        print(f"fingerprint {fragments[0][24:56].hex()}")
     else:
-        works = rebuild(p.read_bytes() for p in sorted(src.iterdir()) if p.is_file())
+        found = [p.read_bytes() for p in sorted(src.iterdir()) if p.is_file()]
+        works = rebuild(found)
         if not works:
             return f"nothing in {src} can be rebuilt; it takes thirty fragments of the same work"
         if len(works) != 1:
             return f"rebuilt {len(works)} works; expected exactly 1"
         name, data = works.popitem()
         dst.write_bytes(data)
-        print(f"rebuilt {name.hex()}, {len(data)} bytes")
+        print(f"{dst} rebuilt from the {len(found)} files in {src}, {len(data)} bytes")
+        print(f"fingerprint {name.hex()}")
     return 0
 
 

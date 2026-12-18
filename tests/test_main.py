@@ -50,3 +50,18 @@ class CommandLine(unittest.TestCase):
             p.unlink()
         self.assertIn("thirty", self.run_it("join", self.dir / "f", self.dir / "out"))
         self.assertFalse((self.dir / "out").exists())
+
+    def test_it_says_where_things_went(self):
+        # The same person then could not find the fragments, or tell what to compare.
+        said = io.StringIO()
+        with contextlib.redirect_stdout(said):
+            main(["split", str(self.book), str(self.dir / "f")])
+            for p in sorted((self.dir / "f").iterdir())[:70]:
+                p.unlink()
+            main(["join", str(self.dir / "f"), str(self.dir / "out")])
+        split, print1, join, print2 = said.getvalue().splitlines()
+        self.assertIn(str(self.dir / "f"), split)
+        self.assertIn("100", split)
+        self.assertIn(str(self.dir / "out"), join)
+        self.assertIn("30 files", join)
+        self.assertEqual(print1, print2)

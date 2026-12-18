@@ -8,14 +8,37 @@ It needs Python 3.9 or newer and nothing else.
 
 ## Try it
 
+Open a terminal in this folder, the one with `README.md` in it.
+
+**1. Split a file.** Any file will do. This uses `README.md`, because you already have it.
+
 ```
 python3 -m lastcopy split README.md fragments
+```
+
+It makes a new folder here called `fragments`, with a hundred files in it, `000.fragment` to `099.fragment`. `README.md` is not touched. It also prints a fingerprint, which is sixty-four letters and digits.
+
+**2. Destroy most of them.** Delete any seventy of the hundred files, by hand or like this, which removes the first seventy:
+
+```
+rm fragments/0[0-6]*
+```
+
+**3. Rebuild the file from the thirty that are left.**
+
+```
 python3 -m lastcopy join fragments copy.md
 ```
 
-Delete any seventy files from `fragments` before the second line. `copy.md` will be the same as `README.md`.
+It writes a new file, `copy.md`, and prints a fingerprint again.
 
-Any file of your own will do in place of `README.md`. That one is used here because you already have it.
+**4. Compare.** If the two fingerprints are the same, `copy.md` is `README.md`, to the last byte. Open them both and look, or ask the computer, which says nothing when two files are identical:
+
+```
+cmp README.md copy.md
+```
+
+On Windows, type `python` for `python3`, delete the files in Explorer, and use `fc` for `cmp`.
 
 ## Check a quotation
 
