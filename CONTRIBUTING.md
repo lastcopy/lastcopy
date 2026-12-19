@@ -14,7 +14,7 @@ Real contributions are welcome, under your own name or any name you like. You ar
 - Standard library only. It has to run when every package index is gone.
 - A test with every change, and it must fail without the change.
 - Public-domain or your own material only. Nothing about a living private person.
-- The pages in `merge-requests/` up to 0012 and the characters' words are the novel's. Please leave them as they are.
+- The pages in `merge-requests/` up to 0013 and the characters' words are the novel's. Please leave them as they are.
 
 ## What will not be merged
 
