@@ -8,7 +8,7 @@ It needs Python 3.9 or newer and nothing else.
 
 ## Get it
 
-If you are reading this on GitHub, you do not have the program yet. Press the green **Code** button above the list of files, choose **Download ZIP**, and unzip it. You get a folder with this `README.md` in it. If you use git: `git clone https://github.com/lastcopy/lastcopy`.
+If you are reading this on GitHub, you do not have the program yet. **[Download it as a zip file](https://github.com/lastcopy/lastcopy/archive/refs/heads/main.zip)** and unzip it. (The same file is behind the green **Code** button above the list of files, under **Download ZIP**.) You get a folder called `lastcopy-main` with this `README.md` in it. If you use git: `git clone https://github.com/lastcopy/lastcopy`.
 
 To see whether you have Python, type `python3 --version` in a terminal. It should answer with 3.9 or a higher number. If it does not, install Python from [python.org](https://www.python.org/downloads/).
 
