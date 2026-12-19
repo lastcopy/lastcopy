@@ -13,4 +13,4 @@
 | `tessellate` | A student with a thesis to write |
 | `grumbacher` | A retired storage engineer. Usually right |
 
-`Last Copy project` is the novel's author, George Adams.
+`Last Copy project` is the novel's author, George Adams. George Adams is the name on the cover. The GitHub account that pushes and merges here, and that will answer your issues, is the author's own, under another name. It is one person.
