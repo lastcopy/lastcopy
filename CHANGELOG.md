@@ -12,6 +12,11 @@ These were added after real people tried the program. They have no season.
 - A whole small library on one computer: `python3 -m lastcopy.library`.
 - Catalogues are signed. Booklet, Part 12. The booklet is now 38 pages.
 
+## A second reader (season 8)
+
+- A second reader, in JavaScript, written from the booklet alone: `readers/reader.mjs`.
+- It found a fault in the first. One forged fragment with a low number, among many fragments, could hide a book that was there. Both readers now draw their other sets of thirty by lot.
+
 ## citecheck 0.9 (season 7)
 
 - Forgives smart quotes and odd spacing.

@@ -165,6 +165,18 @@ python3 -m lastcopy.satchel check satchel-one satchel-two
 
 [The booklet](booklet/booklet.pdf) is that description. It explains the arithmetic from nothing, shows how to rebuild a file by hand, and says how to write this program again. To rebuild the booklet after a change: `python3 booklet/build.py`.
 
+## A second reader
+
+**Why.** One program can be wrong and never know it, because it only ever checks its own work. A second one, written by somebody else from the booklet alone, will disagree where either is mistaken. This one did: it found that the first could be stopped by a single false fragment.
+
+`readers/reader.mjs` is that second reader. It only rebuilds; it cannot make fragments. It needs [Node](https://nodejs.org), and nothing else.
+
+```
+node readers/reader.mjs fragments back
+```
+
+It reads every fragment in `fragments` and writes each work it can rebuild into `back`, named by its fingerprint.
+
 ## Durability
 
 **Why there is no figure.** Storage systems like to promise that a file will be lost once in so many million years. Such figures assume that disks fail one at a time and for separate reasons. They do not: one bad update, one law or one company closing takes thousands of them on the same day.
@@ -176,6 +188,8 @@ So we do not give a figure. We keep [a list of things that would kill us](docs/w
 ```
 python3 -m unittest discover -s tests
 ```
+
+The tests of the second reader are skipped if Node is not installed.
 
 ## The history
 

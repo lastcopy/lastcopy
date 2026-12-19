@@ -1,6 +1,6 @@
 """Fragments: an 88-byte header, then a body. A work's name is its fingerprint."""
 import hashlib
-from itertools import combinations, islice
+import random
 from .curve import K, N, decode, encode
 
 MAGIC, VERSION, HEAD = b"LASTCOPY", 1, 88
@@ -37,13 +37,19 @@ def unpack(f):
 
 
 def rebuild(fragments, tries=1000):
-    """{work's name: the work}. If a forged fragment got in, other sets of thirty are tried."""
+    """{work's name: the work}. If a forged fragment got in, other sets of thirty are tried.
+
+    The other sets are drawn by lot. Taking them in order kept the same first twenty-nine for a
+    thousand tries, so one forged fragment with a low number was never left out (request 0014).
+    """
     piles = {}
     for f in filter(None, map(unpack, fragments)):
         piles.setdefault(f[:3], set()).add(f[3:])
     done = {}
     for (name, length, _), got in piles.items():
-        for pick in islice(combinations(sorted(got), K), tries):
+        got, lot = sorted(got), random.Random(name)
+        for t in range(0 if len(got) < K else 1 if len(got) == K else tries + 1):
+            pick = got[:K] if t == 0 else lot.sample(got, K)
             if len({j for j, _ in pick}) == K:
                 data = decode(dict(pick), length)
                 if sha(data) == name:
