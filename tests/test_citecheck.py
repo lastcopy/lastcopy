@@ -37,7 +37,7 @@ class CiteCheck(unittest.TestCase):
 
     def test_leaves_one_true_fragment_behind_and_says_so(self):
         before = {p.name for p in self.dir.iterdir()}
-        _, out = self.run_it("weir\n")
+        _, out = self.run_it("weir\n", "--leave-one")
         new = [p for p in self.dir.iterdir() if p.name not in before]
         self.assertEqual([p.read_bytes() for p in new], [self.all[30]])
         self.assertIn(str(new[0]), out)

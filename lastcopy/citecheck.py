@@ -34,8 +34,7 @@ def leave_one(folder, name, data, sound):
 
 
 def main(argv):
-    leave = "--leave-nothing" not in argv
-    args = [a for a in argv if a != "--leave-nothing"]
+    leave, args = "--leave-one" in argv, [a for a in argv if not a.startswith("--leave-")]
     if len(args) != 2 or args[0].startswith("-"):
         return __doc__
     folder = pathlib.Path(args[0])
