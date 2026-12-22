@@ -1,6 +1,6 @@
 # Last Copy
 
-> **This is part of a novel.** *The Index of Missing Things* is fiction, and so are the people in this history, the library called Alexandria, and everything said to have happened to it. **The code is real.** It works, it has tests, and you can use it. There is no network to join, and nobody here will ever ask you for storage, money or files.
+> **This is part of a novel.** *The Index of Missing Things* is fiction, and so are the people in this history, the library called Alexandria, and everything said to have happened to it. **The code is real.** It works, it has tests, and you can use it. There is no network to join, and nobody here will ever ask you for storage or files. The software is free. The only thing for sale is the novel, as a book.
 
 Last Copy turns a file into a hundred fragments, any thirty of which give it back.
 
